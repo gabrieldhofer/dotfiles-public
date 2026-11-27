@@ -1,8 +1,10 @@
-Files
+## Files
 1. merge_ours.sh
 2. gpsuo.sh
 3. del_branch.sh
 4. git_shortcuts.sh
+
+TODO: ^^ make those hyperlinks
 
 ### merge_ours.sh
 ```bash
