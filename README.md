@@ -85,8 +85,6 @@ alias gc='git commit -m "$(date)" '
 alias gt="  echo ghp $token10 | xclip -selection c " # token7 (repo, workflows)
 alias gp='  git push '
 alias psh=' ga ; gc ; gt ; gp ; '    
-#alias gg='  git_commit_msg ; mc ; ga ; gc ; gt ; gp ; ' 
-#alias psh=' mc ; ga ; gc ; gt ; gp ; ' 
 
 #---------------------------------------------------------
 
