@@ -99,3 +99,47 @@ alias gl='  git log origin/backtest..HEAD'
 alias g1='  git branch --all '
 ```
 
+### j.sh
+```bash
+# file creation date: 2026-02-08
+j () 
+{ 
+    # Author: Gabriel Hofer
+    # File Created: 2025-01-01
+    clear -x;
+    if [ -d .git ]; then
+        echo -e "---------------- GIT BRANCHES -------------";
+        git branch --list
+    fi;
+    echo -e "-------+-------- FILES --------------------";
+    i=1;
+    for f in *;
+    do
+        if [[ -f $f ]]; then
+            if [[ -x $f ]]; then
+                if [[ $f == "main.sql" ]]; then
+                    printf "\e[1;35m  %-4s | %-4s \e[0m\n" "f$i" "$f";
+                else
+                    printf "\e[1;36m  %-4s | %-4s \e[0m\n" "f$i" "$f";
+                fi;
+            else
+                printf "\e[1;36m  %-4s | %-4s \e[0m\n" "f$i" "$f";
+            fi;
+            alias "f$i"=" vi '$f' ";
+            i=$((i+1));
+        fi;
+    done;
+    echo -e "-------+-------- DIRS ---------------------";
+    i=1;
+    for f in *;
+    do
+        if [[ -d $f ]]; then
+            printf "\e[1;33m  %-4s | %-4s \e[0m\n" "d$i" "$f";
+            alias "d$i"=" cd '$f' ; j ";
+            i=$((i+1));
+        fi;
+    done
+    echo
+    git status
+}
+```
